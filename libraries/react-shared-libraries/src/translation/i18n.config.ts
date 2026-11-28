@@ -1,20 +1,5 @@
-export const fallbackLng = 'en';
-export const languages = [
-  fallbackLng,
-  'he',
-  'ru',
-  'zh',
-  'fr',
-  'es',
-  'pt',
-  'de',
-  'it',
-  'ja',
-  'ko',
-  'ar',
-  'tr',
-  'vi',
-];
+export const fallbackLng = 'pt';
+export const languages = [fallbackLng];
 
 export const defaultNS = 'translation';
 export const cookieName = 'i18next';

@@ -11,6 +11,7 @@ import { ForgotReturnPasswordDto } from '@gitroom/nestjs-libraries/dtos/auth/for
 import { EmailService } from '@gitroom/nestjs-libraries/services/email.service';
 import { NewsletterService } from '@gitroom/nestjs-libraries/newsletter/newsletter.service';
 import { AttributionService } from '@gitroom/nestjs-libraries/services/attribution/attribution.service';
+import { makeSecureId } from '@gitroom/nestjs-libraries/services/make.secure.id';
 
 @Injectable()
 export class AuthService {
@@ -30,6 +31,43 @@ export class AuthService {
     }
 
     return (await this._organizationService.getCount()) === 0;
+  }
+
+  // single-user shortcut for a machine you own: needs the flag and a loopback
+  // FRONTEND_URL. Neither limits who can call it, so the port must stay local
+  async localAutoLogin(ip: string, userAgent: string) {
+    if (
+      process.env.LOCAL_AUTO_LOGIN !== 'true' ||
+      !['localhost', '127.0.0.1', '[::1]'].includes(
+        new URL(process.env.FRONTEND_URL!).hostname
+      )
+    ) {
+      return false;
+    }
+
+    const email = 'local@postiz.local';
+    const user =
+      (await this._userService.getUserByEmail(email)) ||
+      (
+        await this._organizationService.createOrgAndUser(
+          {
+            email,
+            company: 'Local',
+            // never shown to anyone, this account is only reached from here
+            password: makeSecureId(32),
+            provider: Provider.LOCAL,
+            datafast_visitor_id: '',
+          },
+          ip,
+          userAgent
+        )
+      ).users[0].user;
+
+    if (!user.activated) {
+      await this._userService.activateUser(user.id);
+    }
+
+    return this.jwt({ ...user, activated: true });
   }
 
   async routeAuth(
@@ -79,8 +117,8 @@ export class AuthService {
         const obj = { addedOrg, jwt: await this.jwt(create.users[0].user) };
         await this._emailService.sendEmailSync(
           body.email,
-          'Activate your account',
-          `Click <a href="${process.env.FRONTEND_URL}/auth/activate/${obj.jwt}">here</a> to activate your account`
+          'Ative sua conta no Postiz',
+          `Olá!<br /><br />Clique <a href="${process.env.FRONTEND_URL}/auth/activate/${obj.jwt}">aqui</a> para ativar sua conta no Postiz.`
         );
         return obj;
       }
@@ -257,8 +295,8 @@ export class AuthService {
 
     await this._emailService.sendEmailSync(
       user.email,
-      'Reset your password',
-      `You have requested to reset your password. <br />Click <a href="${process.env.FRONTEND_URL}/auth/forgot/${resetValues}">here</a> to reset your password<br />The link will expire in 20 minutes`
+      'Redefinição de senha no Postiz',
+      `Você solicitou a redefinição de sua senha.<br /><br />Clique <a href="${process.env.FRONTEND_URL}/auth/forgot/${resetValues}">aqui</a> para cadastrar uma nova senha.<br /><br />O link expirará em 20 minutos.`
     );
   }
 
@@ -310,8 +348,8 @@ export class AuthService {
 
     await this._emailService.sendEmailSync(
       user.email,
-      'Activate your account',
-      `Click <a href="${process.env.FRONTEND_URL}/auth/activate/${jwt}">here</a> to activate your account`
+      'Ative sua conta no Postiz',
+      `Olá!<br /><br />Clique <a href="${process.env.FRONTEND_URL}/auth/activate/${jwt}">aqui</a> para ativar sua conta no Postiz.`
     );
 
     return true;

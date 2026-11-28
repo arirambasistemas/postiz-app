@@ -10,7 +10,7 @@ import i18next from 'i18next';
 import useCookie from 'react-use-cookie';
 import ReactCountryFlag from 'react-country-flag';
 import { List, Box, Group, Text } from '@mantine/core';
-import React, { useCallback } from 'react';
+import React, { FC, useCallback } from 'react';
 import countries from 'i18n-iso-countries';
 
 // Register required locales
@@ -121,36 +121,6 @@ export const ChangeLanguageComponent = () => {
     </div>
   );
 };
-export const LanguageComponent = () => {
-  const modal = useModals();
-  const currentLanguage = i18next.resolvedLanguage || fallbackLng;
-  const t = useT();
-  const openModal = () => {
-    modal.openModal({
-      title: t('change_language', 'Change Language'),
-      withCloseButton: true,
-      children: <ChangeLanguageComponent />,
-    });
-  };
-  return (
-    <div
-      onClick={openModal}
-      className="rounded-full overflow-hidden h-[22px] w-[22px] relative cursor-pointer"
-    >
-      <ReactCountryFlag
-        countryCode={getCountryCodeForFlag(currentLanguage)}
-        svg
-        style={{
-          width: '22px',
-          height: '22px',
-          position: 'absolute',
-          left: '50%',
-          top: '50%',
-          transform: 'translate(-50%, -50%)',
-          objectFit: 'cover',
-        }}
-        title={currentLanguage}
-      />
-    </div>
-  );
+export const LanguageComponent: FC = () => {
+  return null;
 };

@@ -16,7 +16,7 @@ i18next
   .init({
     supportedLngs: languages,
     fallbackLng,
-    lng: undefined,
+    lng: fallbackLng,
     fallbackNS: defaultNS,
     defaultNS,
     detection: {

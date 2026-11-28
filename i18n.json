@@ -7,22 +7,9 @@
     "baseUrl": "https://api.openai.com/v1"
   },
   "locale": {
-    "source": "en",
+    "source": "pt",
     "targets": [
-      "he",
-      "ru",
-      "zh",
-      "fr",
-      "bn",
-      "es",
-      "pt",
-      "de",
-      "it",
-      "ja",
-      "ko",
-      "ar",
-      "tr",
-      "vi"
+      "pt"
     ]
   },
   "buckets": {
