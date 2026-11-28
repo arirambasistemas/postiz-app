@@ -132,6 +132,21 @@
 
 To have the project up and running, please follow the [Quick Start Guide](https://docs.postiz.com/quickstart)
 
+### Build and run with Docker Compose
+
+The Compose stack builds this checkout and starts Postiz, PostgreSQL, Redis,
+and Temporal:
+
+```bash
+cp .env.docker.example .env.docker
+# Replace JWT_SECRET and any credentials in .env.docker before exposing it.
+docker compose --env-file .env.docker up --build -d
+```
+
+Postiz is then available at `http://localhost:4007`. The complete environment
+variable catalog and configuration precedence are documented in
+[`docs/environment-variables.md`](docs/environment-variables.md).
+
 ## Sponsor Postiz
 
 We now offer a few options to sponsor Postiz:

@@ -94,6 +94,13 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/auth/login', nextUrl.href));
   }
 
+  // local setups without a login screen, the backend creates the session
+  if (process.env.LOCAL_AUTO_LOGIN === 'true' && !authCookie) {
+    return NextResponse.redirect(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/local-login`
+    );
+  }
+
   const org = nextUrl.searchParams.get('org');
   const url = new URL(nextUrl).search;
   if (!nextUrl.pathname.startsWith('/auth') && !authCookie) {

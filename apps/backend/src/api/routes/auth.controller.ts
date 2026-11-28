@@ -54,6 +54,32 @@ export class AuthController {
     };
   }
 
+  @Get('/local-login')
+  async localLogin(
+    @Res({ passthrough: false }) response: Response,
+    @RealIP() ip: string,
+    @UserAgent() userAgent: string
+  ) {
+    const jwt = await this._authService.localAutoLogin(ip, userAgent);
+    if (!jwt) {
+      return response.status(404).send();
+    }
+
+    response.cookie('auth', jwt, {
+      domain: getCookieUrlFromDomain(process.env.FRONTEND_URL!),
+      ...(!process.env.NOT_SECURED
+        ? {
+            secure: true,
+            httpOnly: true,
+            sameSite: 'none',
+          }
+        : {}),
+      expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365),
+    });
+
+    return response.redirect(302, process.env.FRONTEND_URL!);
+  }
+
   @Post('/register')
   async register(
     @Req() req: Request,

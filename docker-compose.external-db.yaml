@@ -1,0 +1,7 @@
+services:
+  postiz:
+    depends_on: !override
+      postiz-redis:
+        condition: service_healthy
+      temporal:
+        condition: service_started

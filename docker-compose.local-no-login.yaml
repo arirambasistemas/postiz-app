@@ -1,0 +1,8 @@
+# Skips the sign up and login screens on a machine you own. The port is bound to
+# loopback because anyone who reaches it gets a session.
+services:
+  postiz:
+    environment:
+      LOCAL_AUTO_LOGIN: 'true'
+    ports: !override
+      - '127.0.0.1:${POSTIZ_PORT:-4007}:5000'

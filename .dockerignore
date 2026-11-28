@@ -21,3 +21,8 @@ dist
 .git
 .github
 reports
+Dockerfile*
+.env
+.env.*
+!.env.example
+!.env.docker.example

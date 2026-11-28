@@ -1,0 +1,104 @@
+## **1. Gerenciamento de redes sociais**
+
+- Conexão de múltiplas contas.
+- Calendário editorial.
+- Agendamento de publicações.
+- Publicação imediata.
+- Publicação simultânea em múltiplas redes sociais.
+- Publicações recorrentes.
+- Criação e edição de rascunhos.
+- Histórico de publicações.
+- Organização de canais.
+
+## **2. Criação de conteúdo com inteligência artificial**
+
+- Geração de legendas.
+- Geração de textos para publicações.
+- Assistente de escrita.
+- Sugestões de conteúdo.
+- Geração de imagens com IA.
+- Geração de vídeos com IA.
+- Reformulação de textos.
+- Agente inteligente de publicações.
+
+## **3. Gerenciamento de mídias**
+
+- Biblioteca de imagens e vídeos.
+- Upload de arquivos.
+- Reutilização de mídias.
+- Editor de imagens.
+- Organização de arquivos.
+- Armazenamento centralizado de mídias.
+
+## **4. Analytics e métricas**
+
+- Monitoramento de engajamento.
+- Acompanhamento de seguidores.
+- Métricas de publicações.
+- Análise de desempenho por rede social.
+- Acompanhamento de curtidas.
+- Acompanhamento de comentários.
+- Acompanhamento de compartilhamentos.
+- Dashboard de indicadores.
+
+## **5. Gerenciamento de equipes e clientes**
+
+- Cadastro de organizações.
+- Gerenciamento de múltiplos usuários.
+- Convite de colaboradores.
+- Controle de permissões.
+- Organização de contas por clientes.
+- Colaboração na criação de conteúdo.
+- Gerenciamento centralizado de canais.
+
+## **6. Automações e integrações**
+
+- Integração com n8n.
+- Integração via API REST.
+- Integração via MCP.
+- Publicações automatizadas por RSS.
+- Integração com ferramentas externas.
+- Automação de fluxos de publicação.
+- Integração com provedores de inteligência artificial.
+
+## **7. Redes sociais e plataformas**
+
+- Facebook.
+- Instagram.
+- Threads.
+- LinkedIn.
+- TikTok.
+- YouTube.
+- Pinterest.
+- X (Twitter).
+- Telegram.
+- Discord.
+- Bluesky.
+- Reddit.
+- Mastodon.
+- Google Business Profile.
+- WordPress.
+
+## **8. Formatos de publicação**
+
+- Publicações de texto.
+- Publicações com imagens.
+- Publicações com vídeos.
+- Carrosséis de imagens.
+- Instagram Stories.
+- Instagram Reels.
+- YouTube Shorts.
+- Publicações em blogs.
+- Publicações em canais do Telegram.
+
+## **9. Serviços complementares comercializáveis**
+
+- Configuração de redes sociais.
+- Hospedagem gerenciada.
+- Suporte técnico.
+- Treinamento de equipes.
+- Personalização de identidade visual.
+- Configuração de automações.
+- Integrações com sistemas externos.
+- Instalação em infraestrutura dedicada.
+- Consultoria em automação de marketing.
